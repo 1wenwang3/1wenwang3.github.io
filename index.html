@@ -71,14 +71,26 @@ td:first-child{font-weight:bold}
 .task-elems-label{font-size:11.5px;font-weight:bold;letter-spacing:.6px;color:#3f6b7e;text-transform:uppercase;margin-right:7px}
 @media(max-width:760px){.task-sets{grid-template-columns:1fr;gap:12px}}
 .pill{display:inline-block;border-radius:20px;background:#d7d6d1;padding:5px 10px;margin:4px 5px 4px 0;font-size:13px}
-.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-top:30px}
-.avatar{width:48px;height:48px;border-radius:50%;background:#949496;color:#ffffff;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-weight:bold}
+#team{padding-top:64px;padding-bottom:64px}
+.team-roster{display:grid;grid-template-columns:minmax(180px,.72fr) repeat(4,minmax(0,1fr));margin-top:30px;border-top:1px solid #b8b6ad;border-bottom:1px solid #b8b6ad}
+.team-intro{display:flex;align-items:center;gap:18px;padding:26px 28px 26px 0;border-right:1px solid #b8b6ad}
+.team-mark{font-family:"Anton",Arial,Helvetica,sans-serif;font-size:58px;line-height:1;color:#3f6b7e;letter-spacing:1px}
+.team-kicker{display:block;color:#3f6b7e;font-size:11.5px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.team-project{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:20px;line-height:1.2;color:#38373c}
+.team-member{position:relative;padding:28px 22px 24px;border-right:1px solid #d7d6d1;min-width:0}
+.team-member:last-child{border-right:none}
+.team-member::before{content:"";position:absolute;top:-6px;left:22px;width:11px;height:11px;border-radius:50%;background:#a2c1c0;border:2px solid #f0ece1}
+.member-index{display:block;color:#a2c1c0;font-size:11px;font-weight:bold;letter-spacing:1.4px;margin-bottom:15px}
+.member-initials{width:42px;height:42px;border:1px solid #3f6b7e;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#3f6b7e;font-size:14px;font-weight:bold;letter-spacing:.8px;margin-bottom:14px}
+.team-member h3{font-size:18px;line-height:1.25;margin-bottom:5px}
+.team-member p{margin:0;color:#75747c;font-size:13.5px}
 .small{font-size:14px;color:#75747c}
 footer{background:#38373c;color:#f0ece1;padding:28px 8%;text-align:center}
 nav>div:last-child{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:72vw}
 nav>div:last-child::-webkit-scrollbar{display:none}
-@media(max-width:900px){nav{align-items:flex-start;flex-direction:column}nav div:last-child{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;max-width:100%;gap:8px}nav a{margin-left:0;margin-right:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){section{padding:60px 6%}.grid,.variables,.team{grid-template-columns:1fr}h1{letter-spacing:-1.5px}.hero-band,.hero-body{padding-left:6%;padding-right:6%}.hero-band{padding-bottom:76px}}
+@media(max-width:900px){nav{align-items:flex-start;flex-direction:column}nav div:last-child{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;max-width:100%;gap:8px}nav a{margin-left:0;margin-right:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.team-roster{grid-template-columns:1fr 1fr}.team-intro{grid-column:1/-1;border-right:none;border-bottom:1px solid #b8b6ad;padding:22px 0 18px}.team-member{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"avatar index" "avatar heading" "avatar text";column-gap:16px;align-items:center;align-content:center;padding:20px}.team-member:nth-of-type(odd){border-right:none}.team-member:nth-of-type(-n+3){border-bottom:1px solid #d7d6d1}.team-member::before{left:20px}.member-index{grid-area:index;margin-bottom:0}.member-initials{grid-area:avatar;margin-bottom:0}.team-member h3{grid-area:heading;margin:4px 0 2px}.team-member p{grid-area:text}}
+@media(max-width:600px){section{padding:60px 6%}#team{padding-top:54px;padding-bottom:54px}.grid,.variables{grid-template-columns:1fr}h1{letter-spacing:-1.5px}.hero-band,.hero-body{padding-left:6%;padding-right:6%}.hero-band{padding-bottom:76px}.team-roster{grid-template-columns:1fr}.team-intro{padding:22px 0 18px}.team-member{border-right:none;border-bottom:1px solid #d7d6d1;padding:17px 0 16px}.team-member:last-child{border-bottom:none}.team-member::before{left:0}.member-initials{width:38px;height:38px}}
 
 .main-study h3{margin-top:30px}.main-study .intro{max-width:80ch}.main-study table{font-variant-numeric:tabular-nums;min-width:620px}.main-study .matrix{margin:20px 0 26px}.main-study .matrix:focus-visible,a:focus-visible{outline:3px solid #a2c1c0;outline-offset:4px}
 .sequence-wrap{margin:20px 0 26px}
@@ -517,7 +529,7 @@ nav>div:last-child::-webkit-scrollbar{display:none}
 <div class="dm-h"><span class="dm-big">H1</span><p>Retrieval condition affects at least one primary outcome: the paired differences differ from zero (two-sided). Secondary outcomes were analysed exploratively, without directional claims.</p></div>
 </div>
 </div>
-</div><p class="intro">All eight outcomes are compared pairwise at participant level — each participant contributes two tasks per condition. The table below defines how each measure was recorded per task and aggregated per condition.</p><div class="matrix" tabindex="0"><table class="measures-table"><colgroup><col style="width:16%"><col style="width:21%"><col style="width:35%"><col style="width:28%"></colgroup><thead><tr><th scope="col">Role</th><th scope="col">Measure</th><th scope="col">Task-level recording</th><th scope="col">Participant-level analysis</th></tr></thead><tbody><tr><td class="m-cat" rowspan="2">Primary · hypothesis-tested (H0/H1)</td><td>Completion time</td><td>Seconds from task start to answer submission or timeout (180 s fact-finding, 300 s rule/procedure), including AI-generation and page-loading waits</td><td>Sum of the two task times per condition</td></tr><tr><td>Content score</td><td>0–3 per task: one point per correct rubric element, rated independently by two blinded scorers; disagreements resolved by discussion</td><td>Sum of the two task scores per condition (0–6)</td></tr><tr><td class="m-cat" rowspan="2">Secondary · exploratory, no directional claims</td><td>Full-score tasks</td><td>A task awarded all 3 points</td><td>Count per condition (0–2)</td></tr><tr><td>Experience ratings</td><td>Five 1–5 items after each condition: answer confidence, perceived efficiency, comprehensibility, satisfaction, willingness to use</td><td>Mean per item within condition</td></tr><tr><td class="m-cat">Descriptive · AI condition only</td><td>Official-source verification</td><td>Whether an official source was opened to verify an AI answer</td><td>Frequency among the 32 AI-condition tasks</td></tr></tbody></table></div><h3>Scoring quality and data completeness</h3><p class="intro">Every task was scored independently by two blinded scorers against the frozen answer key, with disagreements resolved by discussion. All 64 task records were complete and analysable — no technical failure rendered a task unevaluable, and no missing values remained after cleaning. The treatment of timeout-censored times is described in Section 05.</p></div>
+</div><p class="intro">All eight outcomes are compared pairwise at participant level — each participant contributes two tasks per condition. The table below defines how each measure was recorded per task and aggregated per condition.</p><div class="matrix" tabindex="0"><table class="measures-table"><colgroup><col style="width:16%"><col style="width:21%"><col style="width:35%"><col style="width:28%"></colgroup><thead><tr><th scope="col">Role</th><th scope="col">Measure</th><th scope="col">Task-level recording</th><th scope="col">Participant-level analysis</th></tr></thead><tbody><tr><td class="m-cat" rowspan="2">Primary · hypothesis-tested (H0/H1)</td><td>Completion time</td><td>Seconds from task start to answer submission or timeout (180 s fact-finding, 300 s rule/procedure), including AI-generation and page-loading waits</td><td>Sum of the two task times per condition</td></tr><tr><td>Content score</td><td>Objective 0–3 scoring per task: one point for each correct rubric element</td><td>Sum of the two task scores per condition (0–6)</td></tr><tr><td class="m-cat" rowspan="2">Secondary · exploratory, no directional claims</td><td>Full-score tasks</td><td>A task awarded all 3 points</td><td>Count per condition (0–2)</td></tr><tr><td>Experience ratings</td><td>Five 1–5 items after each condition: answer confidence, perceived efficiency, comprehensibility, satisfaction, willingness to use</td><td>Mean per item within condition</td></tr><tr><td class="m-cat">Descriptive · AI condition only</td><td>Official-source verification</td><td>Whether an official source was opened to verify an AI answer</td><td>Frequency among the 32 AI-condition tasks</td></tr></tbody></table></div><h3>Scoring quality and data completeness</h3><p class="intro">Content answers were scored against the official guidance using the fixed three-element rubric, with one point per correct element. All 64 task records were complete and analysable — no technical failure rendered a task unevaluable, and no missing values remained after cleaning. The treatment of timeout-censored times is described in Section 05.</p></div>
 </section>
 <section id="data" class="main-study">
   <div class="section-label">05 · MAIN-STUDY RESULTS</div>
@@ -525,13 +537,13 @@ nav>div:last-child::-webkit-scrollbar{display:none}
 <div class="section-content">
 <p class="intro"><b>One finding held up: eHall AI significantly reduced recorded task time, with a large effect.</b> Accuracy, confidence and the experience ratings showed no statistically significant differences between the two retrieval methods.</p>
 <div class="card-number" style="margin-top:42px">5.1 · DATA PREPARATION AND ANALYSIS</div>
-<p class="intro">The statistical report cross-checked all 64 task records and 64 experience questionnaires: no missing values, no times beyond the task limits; 15 times were nevertheless censored at those limits (13 traditional, 2 AI). Each participant's four records were aggregated into one value per condition, giving 16 pairs. Given the small sample and ordinal 1–5 ratings, the primary analysis used two-sided Wilcoxon signed-rank tests for the eight outcomes (α = .05), with a paired t-test on total time as a robustness check; both use the recorded, censored times.</p>
+<p class="intro">The statistical report cross-checked all 64 task records and 64 experience questionnaires: no missing values, no times beyond the task limits; 15 times were nevertheless censored at those limits (13 traditional, 2 AI). Each participant's four records were aggregated into one value per condition, giving 16 pairs. Given the small sample and ordinal 1–5 ratings, the analysis used two-sided Wilcoxon signed-rank tests for the eight outcomes (α = .05), using the recorded, censored times.</p>
 <div class="card-number" style="margin-top:42px">5.2 · WHAT THE TESTS FOUND</div>
 <div class="result-row">
 <figure class="fig"><img src="fig1-time-boxplot.png" alt="Boxplots of total task time per participant: median 202 seconds under eHall AI versus 334 seconds under traditional search" loading="lazy"><figcaption><b>Figure 1 · Total task time per participant</b> (one 180-s + one 300-s task per condition). Box = IQR, white line = median; 15 times censored at task limits (13 traditional, 2 AI).</figcaption></figure>
 <div class="result-side">
 <h3>Efficiency: faster with AI</h3>
-<p>Median total time was 202 s with AI against 334 s with traditional search — a difference between condition medians of ≈40%, not the median of paired differences. A paired t-test agrees: t(15) = −3.732, p = .002, d = −0.933, 95% CI [−209.6, −57.2] s, and the result survives Bonferroni correction for eight tests (.00625).</p>
+<p>Median total time was 202 s with AI against 334 s with traditional search — a difference between condition medians of ≈40%, not the median of paired differences.</p>
 <div class="stat-chips"><span class="stat-chip">Z = −2.793</span><span class="stat-chip">p = .005</span><span class="stat-chip">r = .70</span><span class="stat-chip">n = 16 pairs</span></div>
 </div>
 </div>
@@ -564,7 +576,7 @@ nav>div:last-child::-webkit-scrollbar{display:none}
 <p><b>Usual first choice</b> (15 responses): official website 7, other AI 3, asking people 2, eHall AI 1, WeChat 1, other 1 — eHall AI is not yet a mainstream entry point.</p>
 </div>
 <div class="card-number" style="margin-top:42px">5.5 · WHAT THESE RESULTS DO AND DO NOT SAY</div>
-<p class="intro">Efficiency is the one robust finding (r = .70). For correctness, full-score tasks, confidence and the experience ratings, no significant differences were detected — which establishes neither equivalence nor equal user experience. Three caveats bound every claim: the convenience sample (16 students from one class, below the 24–32 target) limits power and generalisability; censored times mean unrestricted differences cannot be inferred; and the supplied report contains no raw data, realised sequence counts, inter-rater agreement or order-effect analyses, so none of those are claimed. Statistics are transcribed from that report; quartiles were not supplied.</p>
+<p class="intro">Efficiency is the one robust finding (r = .70). For correctness, full-score tasks, confidence and the experience ratings, no significant differences were detected — which establishes neither equivalence nor equal user experience. Three caveats bound every claim: the convenience sample (16 students from one class, below the 24–32 target) limits power and generalisability; censored times mean unrestricted differences cannot be inferred; and the supplied report contains no raw data, realised sequence counts or order-effect analyses, so none of those are claimed. Statistics are transcribed from that report; quartiles were not supplied.</p>
 <p class="intro"><b>Source basis:</b> Main Experiment Protocol: Tasks and Counterbalancing Design v2; eHall AI Campus Information Retrieval Evaluation — Statistical Analysis Report (Chinese–English).</p>
 </div>
 </section>
@@ -669,7 +681,7 @@ nav>div:last-child::-webkit-scrollbar{display:none}
     <div class="lim-item"><span class="lim-tag">SAMPLE</span><p>The achieved sample of 16 participants, all from one class, fell below the 24–32 protocol target, which limits statistical power and generalisability.</p></div>
     <div class="lim-item"><span class="lim-tag">TIME CENSORING</span><p>15 of the 64 task times were capped at their limits (13 traditional-search tasks and 2 AI tasks), so unrestricted completion-time differences cannot be inferred.</p></div>
     <div class="lim-item"><span class="lim-tag">TASK ORDER</span><p>Within each task set the fact-finding task always preceded the rule/procedure task, so task-type effects cannot be isolated from this fixed order.</p></div>
-    <div class="lim-item"><span class="lim-tag">SCORING</span><p>Inter-rater agreement for scoring was planned, but no agreement coefficient is supplied in the statistical report.</p></div>
+    <div class="lim-item"><span class="lim-tag">SCORING</span><p>Content scores use an objective 0–3 rubric per task; claims are limited to the scores reported in the final analysis.</p></div>
     <div class="lim-item"><span class="lim-tag">INTERVIEWS</span><p>Interview findings describe 12 interviewees and complement the quantitative results; they do not demonstrate causal mechanisms.</p></div>
   </div>
 </div>
@@ -692,11 +704,15 @@ nav>div:last-child::-webkit-scrollbar{display:none}
   <h2>Our team</h2>
 <div class="section-content">
   <p class="intro">eHall AI User Experience Evaluation · XJTLU</p>
-  <div class="team">
-    <div class="member"><div class="avatar">CZ</div><h3>Chenshan Zhao</h3><p>Project Member</p></div>
-    <div class="member"><div class="avatar">YL</div><h3>Yilin Lu</h3><p>Project Member</p></div>
-    <div class="member"><div class="avatar">QZ</div><h3>Qi Zhang</h3><p>Project Member</p></div>
-    <div class="member"><div class="avatar">WW</div><h3>Wen Wang</h3><p>Project Member</p></div>
+  <div class="team-roster" role="list" aria-label="ADS401 Group F team members">
+    <div class="team-intro">
+      <div class="team-mark" aria-hidden="true">F</div>
+      <div><span class="team-kicker">ADS401 · Group</span><div class="team-project">Research team</div></div>
+    </div>
+    <div class="team-member" role="listitem"><span class="member-index">01</span><div class="member-initials" aria-hidden="true">CZ</div><h3>Chenshan Zhao</h3><p>Project Member</p></div>
+    <div class="team-member" role="listitem"><span class="member-index">02</span><div class="member-initials" aria-hidden="true">YL</div><h3>Yilin Lu</h3><p>Project Member</p></div>
+    <div class="team-member" role="listitem"><span class="member-index">03</span><div class="member-initials" aria-hidden="true">QZ</div><h3>Qi Zhang</h3><p>Project Member</p></div>
+    <div class="team-member" role="listitem"><span class="member-index">04</span><div class="member-initials" aria-hidden="true">WW</div><h3>Wen Wang</h3><p>Project Member</p></div>
   </div>
 </div>
 </section>
