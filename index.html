@@ -224,6 +224,19 @@ nav>div:last-child::-webkit-scrollbar{display:none}
 @media(max-width:900px){.eth-list{grid-template-columns:1fr}}
 @media(max-width:600px){.lim-item{grid-template-columns:1fr;gap:5px}}
 
+/* IEEE-style in-text citations and reference list */
+.cite{color:#3f6b7e;font-weight:bold;text-decoration:none;white-space:nowrap}
+.cite:hover{text-decoration:underline;text-underline-offset:3px}
+.reference-list{list-style:none;counter-reset:refs;max-width:1050px;margin:30px 0 0;border-top:1px solid #b8b6ad}
+.reference-list li{counter-increment:refs;position:relative;padding:18px 0 18px 66px;border-bottom:1px solid #b8b6ad;color:#62616a;font-size:15.5px;line-height:1.65;overflow-wrap:anywhere}
+.reference-list li::before{content:"[" counter(refs) "]";position:absolute;left:0;top:18px;color:#3f6b7e;font-weight:bold}
+.reference-list a{color:#3f6b7e;text-decoration:none}
+.reference-list a:hover{text-decoration:underline;text-underline-offset:3px}
+.reference-list cite{color:#43424a}
+.source-materials{margin-top:32px;padding-top:22px;border-top:1px solid #b8b6ad;max-width:1050px}
+.source-materials p{margin:8px 0 0;color:#62616a;font-size:15px;line-height:1.7}
+@media(max-width:600px){.reference-list li{padding-left:50px;font-size:14.5px}}
+
 /* Interview findings: icon theme list, triangulation pairs, pull quote (card-free, on light background) */
 #interview .stat-strip{border-color:#b8b6ad}
 #interview .stat + .stat{border-color:#b8b6ad}
@@ -342,8 +355,8 @@ nav>div:last-child::-webkit-scrollbar{display:none}
   <div class="section-label">01 · RESEARCH MOTIVATION</div>
   <h2>Why evaluate eHall AI?</h2>
 <div class="section-content">
-  <p class="intro">XJTLU’s eHall brings campus information and services together in one online portal. Its AI Q&amp;A feature lets students ask questions in everyday language, for example to find a service or understand how to use it.</p>
-  <p class="intro">We compared eHall AI-assisted search with traditional official-website search. Using everyday campus tasks at XJTLU’s SIP campus, we examined how long students spent finding information, how well their answers matched official guidance, how they experienced each search method, and whether they verified the answers they received.</p>
+  <p class="intro">AI chatbots are increasingly used in education and higher education to provide fast, personalised information access <a class="cite" href="#ref-1">[1]</a>, <a class="cite" href="#ref-2">[2]</a>. XJTLU’s eHall brings campus information and services together in one online portal. Its AI Q&amp;A feature lets students ask questions in everyday language, for example to find a service or understand how to use it.</p>
+  <p class="intro">Prior studies comparing generative AI with traditional search report faster task completion but weaker source checking <a class="cite" href="#ref-3">[3]</a>. Generated answers can also be incompletely supported by their citations <a class="cite" href="#ref-4">[4]</a> or fluent but factually wrong <a class="cite" href="#ref-5">[5]</a>. We compared eHall AI-assisted search with traditional official-website search. Using everyday campus tasks at XJTLU’s SIP campus, we examined how long students spent finding information, how well their answers matched official guidance, how they experienced each search method, and whether they verified the answers they received.</p>
   <div class="strand-grid">
     <div class="strand"><div class="strand-tick"></div><span class="t-label">Task data</span><h3>Task performance</h3><p>We recorded how long each task took and scored students’ answers against official guidance.</p></div>
     <div class="strand"><div class="strand-tick"></div><span class="t-label">Ratings</span><h3>User experience</h3><p>We asked students how confident they were in their answers, and how they rated each method’s efficiency, comprehensibility, overall satisfaction, and likelihood of using it again.</p></div>
@@ -355,7 +368,7 @@ nav>div:last-child::-webkit-scrollbar{display:none}
   <div class="section-label">02 · RESEARCH QUESTIONS</div>
   <h2>What did we investigate?</h2>
 <div class="section-content">
-  <p class="intro">Four questions, each tied to a defined measure or evidence source in Section 04.</p>
+  <p class="intro">Four questions, each tied to a defined measure or evidence source in Section 04. The focus on speed, accuracy and overreliance follows controlled studies of LLM-based search <a class="cite" href="#ref-6">[6]</a>; confidence is treated as part of trust calibration <a class="cite" href="#ref-7">[7]</a>; and source access is examined because it shapes appropriate reliance on LLM answers <a class="cite" href="#ref-8">[8]</a>.</p>
   <div class="rq-list">
     <div class="rq">
       <div class="rq-num">RQ1</div>
@@ -529,7 +542,7 @@ nav>div:last-child::-webkit-scrollbar{display:none}
 <div class="dm-h"><span class="dm-big">H1</span><p>Retrieval condition affects at least one primary outcome: the paired differences differ from zero (two-sided). Secondary outcomes were analysed exploratively, without directional claims.</p></div>
 </div>
 </div>
-</div><p class="intro">All eight outcomes are compared pairwise at participant level — each participant contributes two tasks per condition. The table below defines how each measure was recorded per task and aggregated per condition.</p><div class="matrix" tabindex="0"><table class="measures-table"><colgroup><col style="width:16%"><col style="width:21%"><col style="width:35%"><col style="width:28%"></colgroup><thead><tr><th scope="col">Role</th><th scope="col">Measure</th><th scope="col">Task-level recording</th><th scope="col">Participant-level analysis</th></tr></thead><tbody><tr><td class="m-cat" rowspan="2">Primary · hypothesis-tested (H0/H1)</td><td>Completion time</td><td>Seconds from task start to answer submission or timeout (180 s fact-finding, 300 s rule/procedure), including AI-generation and page-loading waits</td><td>Sum of the two task times per condition</td></tr><tr><td>Content score</td><td>Objective 0–3 scoring per task: one point for each correct rubric element</td><td>Sum of the two task scores per condition (0–6)</td></tr><tr><td class="m-cat" rowspan="2">Secondary · exploratory, no directional claims</td><td>Full-score tasks</td><td>A task awarded all 3 points</td><td>Count per condition (0–2)</td></tr><tr><td>Experience ratings</td><td>Five 1–5 items after each condition: answer confidence, perceived efficiency, comprehensibility, satisfaction, willingness to use</td><td>Mean per item within condition</td></tr><tr><td class="m-cat">Descriptive · AI condition only</td><td>Official-source verification</td><td>Whether an official source was opened to verify an AI answer</td><td>Frequency among the 32 AI-condition tasks</td></tr></tbody></table></div><h3>Scoring quality and data completeness</h3><p class="intro">Content answers were scored against the official guidance using the fixed three-element rubric, with one point per correct element. All 64 task records were complete and analysable — no technical failure rendered a task unevaluable, and no missing values remained after cleaning. The treatment of timeout-censored times is described in Section 05.</p></div>
+</div><p class="intro">All eight outcomes are compared pairwise at participant level — each participant contributes two tasks per condition. The table below defines how each measure was recorded per task and aggregated per condition.</p><div class="matrix" tabindex="0"><table class="measures-table"><colgroup><col style="width:16%"><col style="width:21%"><col style="width:35%"><col style="width:28%"></colgroup><thead><tr><th scope="col">Role</th><th scope="col">Measure</th><th scope="col">Task-level recording</th><th scope="col">Participant-level analysis</th></tr></thead><tbody><tr><td class="m-cat" rowspan="2">Primary · hypothesis-tested (H0/H1)</td><td>Completion time</td><td>Seconds from task start to answer submission or timeout (180 s fact-finding, 300 s rule/procedure), including AI-generation and page-loading waits</td><td>Sum of the two task times per condition</td></tr><tr><td>Content score</td><td>Objective 0–3 scoring per task: one point for each correct rubric element</td><td>Sum of the two task scores per condition (0–6)</td></tr><tr><td class="m-cat" rowspan="2">Secondary · exploratory, no directional claims</td><td>Full-score tasks</td><td>A task awarded all 3 points</td><td>Count per condition (0–2)</td></tr><tr><td>Experience ratings</td><td>Five 1–5 items after each condition: answer confidence, perceived efficiency, comprehensibility, satisfaction, willingness to use. Answer confidence serves as a trust-calibration indicator <a class="cite" href="#ref-7">[7]</a></td><td>Mean per item within condition</td></tr><tr><td class="m-cat">Descriptive · AI condition only</td><td>Official-source verification</td><td>Whether an official source was opened to verify an AI answer</td><td>Frequency among the 32 AI-condition tasks</td></tr></tbody></table></div><h3>Scoring quality and data completeness</h3><p class="intro">Content answers were scored against the official guidance using the fixed three-element rubric, with one point per correct element. All 64 task records were complete and analysable — no technical failure rendered a task unevaluable, and no missing values remained after cleaning. The treatment of timeout-censored times is described in Section 05.</p></div>
 </section>
 <section id="data" class="main-study">
   <div class="section-label">05 · MAIN-STUDY RESULTS</div>
@@ -543,13 +556,13 @@ nav>div:last-child::-webkit-scrollbar{display:none}
 <figure class="fig"><img src="fig1-time-boxplot.png" alt="Boxplots of total task time per participant: median 202 seconds under eHall AI versus 334 seconds under traditional search" loading="lazy"><figcaption><b>Figure 1 · Total task time per participant</b> (one 180-s + one 300-s task per condition). Box = IQR, white line = median; 15 times censored at task limits (13 traditional, 2 AI).</figcaption></figure>
 <div class="result-side">
 <h3>Efficiency: faster with AI</h3>
-<p>Median total time was 202 s with AI against 334 s with traditional search — a difference between condition medians of ≈40%, not the median of paired differences.</p>
+<p>Median total time was 202 s with AI against 334 s with traditional search — a difference between condition medians of ≈40%, not the median of paired differences. This direction is consistent with large-scale comparisons of generative AI and traditional search <a class="cite" href="#ref-3">[3]</a>, <a class="cite" href="#ref-6">[6]</a>.</p>
 <div class="stat-chips"><span class="stat-chip">Z = −2.793</span><span class="stat-chip">p = .005</span><span class="stat-chip">r = .70</span><span class="stat-chip">n = 16 pairs</span></div>
 </div>
 </div>
 <div class="acc-block">
 <h3>Accuracy: no detected difference</h3>
-<p>Content score (medians 4.00 vs 4.50 of 6) and full-score tasks (1 vs 1 of 2) were statistically indistinguishable, with traditional search numerically slightly higher — the speed advantage came at no measurable accuracy cost, though with 16 pairs this does not prove the two methods equivalent.</p>
+<p>Content score (medians 4.00 vs 4.50 of 6) and full-score tasks (1 vs 1 of 2) were statistically indistinguishable, with traditional search numerically slightly higher — the speed advantage came at no measurable accuracy cost, a pattern also reported in controlled LLM-search studies <a class="cite" href="#ref-6">[6]</a>, <a class="cite" href="#ref-10">[10]</a> — though with 16 pairs this does not prove the two methods equivalent.</p>
 <div class="stat-chips"><span class="stat-chip">Score · Z = −0.325 · p = .746</span><span class="stat-chip">Full-score · Z = −0.486 · p = .627</span></div>
 </div>
 <div class="result-row flip">
@@ -561,7 +574,7 @@ nav>div:last-child::-webkit-scrollbar{display:none}
 <figure class="fig"><img src="fig2-ratings-dumbbell.png" alt="Dumbbell chart of median ratings for five 1–5 experience items under eHall AI and traditional search; all p values above .05" loading="lazy"><figcaption><b>Figure 2 · Median experience ratings per condition</b> (1–5 scales, n = 16 pairs). Dot pairs show the two condition medians per item; exact p values on the right.</figcaption></figure>
 </div>
 <div class="card-number" style="margin-top:42px">5.3 · BEHAVIOUR DURING THE TASKS</div>
-<p class="intro">Two descriptive counts, reported without inferential tests.</p>
+<p class="intro">Two descriptive counts, reported without inferential tests. Source checking matters because source access shapes appropriate reliance on LLM answers <a class="cite" href="#ref-8">[8]</a>, and generative-search users may inspect fewer primary sources <a class="cite" href="#ref-3">[3]</a>.</p>
 <div class="fig-duo">
 <figure class="fig"><img src="fig3-timeouts.png" alt="Bar chart of tasks reaching the time limit: 13 of 32 under traditional search versus 2 of 32 under eHall AI" loading="lazy"><figcaption><b>Figure 3 · Tasks reaching the time limit</b> (of 32 per condition). 13 of the 15 timeouts occurred under traditional search — the same retrieval difficulty participants described in interviews.</figcaption></figure>
 <figure class="fig"><img src="fig4-verification-donut.png" alt="Donut chart showing an official source was opened to verify the AI answer in 10 of 32 AI-condition tasks" loading="lazy"><figcaption><b>Figure 4 · Official-source verification</b> (AI condition). Sources were opened in only 10 of 32 tasks — a pattern worth design attention, not evidence that faster answers caused users to skip checks.</figcaption></figure>
@@ -575,6 +588,7 @@ nav>div:last-child::-webkit-scrollbar{display:none}
 <p><b>Prior service queries.</b> IT desk 3/16, library rules 3/16, Career Centre 0/16, campus-card 5/16 — scores reflect on-the-spot retrieval, not memory.</p>
 <p><b>Usual first choice</b> (15 responses): official website 7, other AI 3, asking people 2, eHall AI 1, WeChat 1, other 1 — eHall AI is not yet a mainstream entry point.</p>
 </div>
+<p class="intro">External evidence also suggests that verification decisions are shaped by user characteristics, including AI literacy and habitual source-checking practices <a class="cite" href="#ref-9">[9]</a>.</p>
 <div class="card-number" style="margin-top:42px">5.5 · WHAT THESE RESULTS DO AND DO NOT SAY</div>
 <p class="intro">Efficiency is the one robust finding (r = .70). For correctness, full-score tasks, confidence and the experience ratings, no significant differences were detected — which establishes neither equivalence nor equal user experience. Three caveats bound every claim: the convenience sample (16 students from one class, below the 24–32 target) limits power and generalisability; censored times mean unrestricted differences cannot be inferred; and the supplied report contains no raw data, realised sequence counts or order-effect analyses, so none of those are claimed. Statistics are transcribed from that report; quartiles were not supplied.</p>
 <p class="intro"><b>Source basis:</b> Main Experiment Protocol: Tasks and Counterbalancing Design v2; eHall AI Campus Information Retrieval Evaluation — Statistical Analysis Report (Chinese–English).</p>
@@ -607,14 +621,14 @@ nav>div:last-child::-webkit-scrollbar{display:none}
 <div class="theme-head"><span class="theme-num" aria-hidden="true">02</span><h4>Trust followed verifiability</h4><span class="theme-count">8 / 12 trusted official pages more</span></div>
 <div class="theme-body">
 <p><span class="t-label">What we heard</span>Eight interviewees trusted the traditional-search answers more, with the same reason — the answer comes straight from an official page. Only <b>I04</b> trusted the AI more, for its direct, readable replies. A <b>source link</b> and a visible <b>path to the original information</b> were the cues used to judge credibility (I08, I09, I11, I12).</p>
-<p class="theme-note"><span class="t-label">What it suggests</span>A fluent answer helped, but an identifiable official source was what made it believable.</p>
+<p class="theme-note"><span class="t-label">What it suggests</span>A fluent answer helped, but an identifiable official source was what made it believable <a class="cite" href="#ref-8">[8]</a>. This is consistent with evidence that generated answers are not always fully supported by citations <a class="cite" href="#ref-4">[4]</a> and with trust-calibration research <a class="cite" href="#ref-7">[7]</a>.</p>
 </div>
 </div>
 <div class="theme-item">
 <div class="theme-head"><span class="theme-num" aria-hidden="true">03</span><h4>Verification was skipped for opposite reasons</h4><span class="theme-count">10 / 32 AI tasks verified</span></div>
 <div class="theme-body">
 <p><span class="t-label">What we heard</span><b>Checked the AI's sources:</b> I03, I07, I09, I12. <b>Skipped out of trust:</b> I02, I04. <b>Distrusted the AI and verified independently:</b> I05, I06, I08, I10. I11 saw no point checking in an experiment but would always double-check in real use; the report does not classify I01 here.</p>
-<p class="theme-note"><span class="t-label">What it suggests</span>A missing source-link click is ambiguous — over-trust or outright distrust. This helps explain why only 10 of the 32 AI-condition tasks included active verification.</p>
+<p class="theme-note"><span class="t-label">What it suggests</span>A missing source-link click is ambiguous — over-trust or outright distrust. This helps explain why only 10 of the 32 AI-condition tasks included active verification. These explanations align with work on source access, convincing errors, user characteristics and checking costs <a class="cite" href="#ref-8">[8]</a>–<a class="cite" href="#ref-11">[11]</a>.</p>
 </div>
 </div>
 <div class="theme-item">
@@ -628,7 +642,7 @@ nav>div:last-child::-webkit-scrollbar{display:none}
 <div class="theme-head"><span class="theme-num" aria-hidden="true">05</span><h4>What participants want changed</h4><span class="theme-count">4 recurring suggestions</span></div>
 <div class="theme-body">
 <p><span class="t-label">What we heard</span>In order of frequency — <b>faster AI responses and page loading</b> (I02, I04, I12); <b>source links and a visible reasoning path</b> (I07–I11); a <b>website organised by function</b> with duplicate links removed (I04, I07, I12); <b>factual answers separated from suggestions</b> (I05).</p>
-<p class="theme-note"><span class="t-label">What it suggests</span>The priority is verifiability, not faster generation — answers that are easier to check and act on.</p>
+<p class="theme-note"><span class="t-label">What it suggests</span>The priority is verifiability, not faster generation — answers that are easier to check and act on. The request for working source links also matches technical work on citation-grounded generation <a class="cite" href="#ref-12">[12]</a>.</p>
 </div>
 </div>
 </div>
@@ -643,7 +657,7 @@ nav>div:last-child::-webkit-scrollbar{display:none}
 <div class="tri-item"><p class="tri-q">13 of the 15 timed-out tasks were under traditional search.</p><svg class="tri-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><p>Interviewees described scattered library rules and repeated page navigation under traditional search — the same difficulty the timeout pattern records.</p></div>
 <div class="tri-item"><p class="tri-q">Only 1 of 15 background-survey respondents usually turned to eHall AI first.</p><svg class="tri-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><p>Matches the attitude heard throughout the interviews: when the answer matters, people go to the official page.</p></div>
 </div>
-<div class="baseline-box"><h3>Design implication: make answers verifiable</h3><p>The most effective product improvement is not faster generation but verifiability: attach working official-source links, show the path to the original information, speed up loading and output, group website entries by function, remove duplicate links, and separate factual answers from suggestions.</p><blockquote class="pull-quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3l-2 4zm8 0h3l2-4V7h-6v6h3l-2 4z"/></svg>“Provide the path to the official information rather than replace the original way of obtaining it.”<span class="pull-attr">— I11, as quoted in the interview report</span></blockquote></div>
+<div class="baseline-box"><h3>Design implication: make answers verifiable</h3><p>The most effective product improvement is not faster generation but verifiability: attach working official-source links and show the path to the original information <a class="cite" href="#ref-8">[8]</a>, reduce the effort required to inspect sources <a class="cite" href="#ref-11">[11]</a>, use citation-grounded answers <a class="cite" href="#ref-12">[12]</a>, speed up loading and output, group website entries by function, remove duplicate links, and separate factual answers from suggestions. These recommendations align with established human–AI interaction guidance <a class="cite" href="#ref-13">[13]</a>. Cognitive forcing offers another way to reduce overreliance, although it may trade off user satisfaction <a class="cite" href="#ref-14">[14]</a>; framing source visibility as trust calibration keeps the design goal explicit <a class="cite" href="#ref-15">[15]</a>.</p><blockquote class="pull-quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3l-2 4zm8 0h3l2-4V7h-6v6h3l-2 4z"/></svg>“Provide the path to the official information rather than replace the original way of obtaining it.”<span class="pull-attr">— I11, as quoted in the interview report</span></blockquote></div>
 <div class="card-number" style="margin-top:42px">6.4 · SCOPE AND SOURCE BASIS</div>
 <p class="intro">These findings describe the twelve completed interviews — not all sixteen participants, and not the wider student population. The interview report summarises coded themes but does not include the full transcripts, a detailed codebook or an inter-coder agreement figure, so the counts above are best read as well-supported patterns rather than exact frequencies. Interpretations complement the quantitative results; they do not establish causal mechanisms.</p>
 <p class="intro"><b>Source:</b> Interview Analysis Report: eHall AI Campus Information Retrieval Evaluation, ADS401 Group F (English and Chinese versions), which supplements the statistical report in Section 05.</p>
@@ -669,7 +683,7 @@ nav>div:last-child::-webkit-scrollbar{display:none}
     <div class="eth-item"><span class="eth-num">01</span><div><h4>Voluntary participation</h4><p>Participants could decline or stop at any time without penalty, and with no impact on grades, relationships with staff, or access to university services. Recruitment avoided pressure from classmates or anyone with assessment authority.</p></div></div>
     <div class="eth-item"><span class="eth-num">02</span><div><h4>Data minimisation</h4><p>Anonymous participant IDs were used throughout. Names, student IDs, account credentials, private conversations and other unnecessary personal data were not collected.</p></div></div>
     <div class="eth-item"><span class="eth-num">03</span><div><h4>Secure storage</h4><p>Access to study data was restricted to authorised research team members. Storage location, retention period, deletion procedure, withdrawal deadline and contact details were specified in the consent materials before data collection.</p></div></div>
-    <div class="eth-item"><span class="eth-num">04</span><div><h4>AI answer limitations</h4><p>AI answers may be inaccurate or incomplete. They were treated as research materials, not authoritative guidance for real administrative decisions; official university sources take precedence.</p></div></div>
+    <div class="eth-item"><span class="eth-num">04</span><div><h4>AI answer limitations</h4><p>AI answers may be inaccurate or incomplete, including fluent but factually incorrect output <a class="cite" href="#ref-5">[5]</a>. They were treated as research materials, not authoritative guidance for real administrative decisions; official university sources take precedence.</p></div></div>
     <div class="eth-item"><span class="eth-num">05</span><div><h4>Recording consent</h4><p>Screen activity and interview audio were recorded only after the participant received an explanation and gave separate consent; otherwise the facilitator took notes.</p></div></div>
     <div class="eth-item"><span class="eth-num">06</span><div><h4>Ethical review</h4><p>Applicable university ethics and data-protection requirements were addressed before data collection. No formal ethics-committee approval is claimed for this course project.</p></div></div>
   </div>
@@ -690,13 +704,31 @@ nav>div:last-child::-webkit-scrollbar{display:none}
   <div class="section-label">08 · REFERENCES</div>
   <h2>References and source materials</h2>
 <div class="section-content">
-  <p class="intro">This page draws on the following project documents. Main-study results are reported from the statistical analysis report; pilot material was used only for protocol refinement (Section 3.1) and is not part of the main-study evidence.</p>
-  <div class="matrix" tabindex="0"><table><thead><tr><th scope="col">Document</th><th scope="col">Used for</th></tr></thead><tbody>
-    <tr><td>Main Experiment Protocol: Tasks and Counterbalancing Design v2</td><td>Main-study design, tasks and procedure (Section 03)</td></tr>
-    <tr><td>eHall AI Campus Information Retrieval Evaluation — Statistical Analysis Report (Chinese–English)</td><td>Main-study measures, scoring and results (Sections 04–05)</td></tr>
-    <tr><td>Interview Analysis Report: eHall AI Campus Information Retrieval Evaluation, ADS401 Group F (English and Chinese versions)</td><td>Interview findings (Section 06)</td></tr>
-    <tr><td>eHall AI Campus Information Lookup Pilot Study Data Analysis Report (document heading: Version 3)</td><td>Pilot summary for protocol refinement (Section 3.1) only</td></tr>
-  </tbody></table></div>
+  <p class="intro">External literature is listed in IEEE numerical order of first citation. Internal project documents are identified separately as source materials.</p>
+  <ol class="reference-list">
+    <li id="ref-1">C. W. Okonkwo and A. Ade-Ibijola, “Chatbots applications in education: A systematic review,” <cite>Computers and Education: Artificial Intelligence</cite>, vol. 2, Art. no. 100033, 2021, doi: <a href="https://doi.org/10.1016/j.caeai.2021.100033">10.1016/j.caeai.2021.100033</a>.</li>
+    <li id="ref-2">H. Crompton and D. Burke, “Artificial intelligence in higher education: The state of the field,” <cite>International Journal of Educational Technology in Higher Education</cite>, vol. 20, no. 1, Art. no. 22, 2023, doi: <a href="https://doi.org/10.1186/s41239-023-00392-8">10.1186/s41239-023-00392-8</a>.</li>
+    <li id="ref-3">C. Kaiser, J. Kaiser, R. Schallner, and S. Schneider, “A new era of online search? A large-scale study of user behavior and personal preferences during practical search tasks with generative AI versus traditional search engines,” in <cite>Proceedings of the Extended Abstracts of the CHI Conference on Human Factors in Computing Systems</cite>, 2025, pp. 1–7, doi: <a href="https://doi.org/10.1145/3706599.3720123">10.1145/3706599.3720123</a>.</li>
+    <li id="ref-4">N. Liu, T. Zhang, and P. Liang, “Evaluating verifiability in generative search engines,” in <cite>Findings of the Association for Computational Linguistics: EMNLP 2023</cite>, 2023, pp. 7001–7025, doi: <a href="https://doi.org/10.18653/v1/2023.findings-emnlp.467">10.18653/v1/2023.findings-emnlp.467</a>.</li>
+    <li id="ref-5">Z. Ji, N. Lee, R. Frieske, T. Yu, D. Su, Y. Xu, E. Ishii, Y. J. Bang, A. Madotto, and P. Fung, “Survey of hallucination in natural language generation,” <cite>ACM Computing Surveys</cite>, vol. 55, no. 12, Art. no. 248, pp. 1–38, 2023, doi: <a href="https://doi.org/10.1145/3571730">10.1145/3571730</a>.</li>
+    <li id="ref-6">S. E. Spatharioti, D. Rothschild, D. G. Goldstein, and J. M. Hofman, “Effects of LLM-based search on decision making: Speed, accuracy, and overreliance,” in <cite>Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems</cite>, 2025, pp. 1–15, doi: <a href="https://doi.org/10.1145/3706598.3714082">10.1145/3706598.3714082</a>.</li>
+    <li id="ref-7">M. Wischnewski, N. Krämer, and E. Müller, “Measuring and understanding trust calibrations for automated systems: A survey of the state-of-the-art and future directions,” in <cite>Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems</cite>, 2023, pp. 1–16, doi: <a href="https://doi.org/10.1145/3544548.3581197">10.1145/3544548.3581197</a>.</li>
+    <li id="ref-8">S. S. Y. Kim, J. Wortman Vaughan, Q. V. Liao, T. Lombrozo, and O. Russakovsky, “Fostering appropriate reliance on large language models: The role of explanations, sources, and inconsistencies,” in <cite>Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems</cite>, 2025, pp. 1–19, doi: <a href="https://doi.org/10.1145/3706598.3714020">10.1145/3706598.3714020</a>.</li>
+    <li id="ref-9">M. Yazan, F. B. I. Situmeang, and S. Verberne, “The decision to verify: How warmth and user characteristics shape reliance on conversational agents for information search,” arXiv preprint arXiv:2605.28498, 2026. [Online]. Available: <a href="https://arxiv.org/abs/2605.28498">https://arxiv.org/abs/2605.28498</a>.</li>
+    <li id="ref-10">C. Si, N. Goyal, T. Wu, C. Zhao, S. Feng, H. Daumé III, and J. Boyd-Graber, “Large language models help humans verify truthfulness—except when they are convincingly wrong,” in <cite>Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies</cite>, vol. 1, 2024, pp. 1459–1474, doi: <a href="https://doi.org/10.18653/v1/2024.naacl-long.81">10.18653/v1/2024.naacl-long.81</a>.</li>
+    <li id="ref-11">H. Vasconcelos, M. Jörke, M. Grunde-McLaughlin, T. Gerstenberg, M. S. Bernstein, and R. Krishna, “Explanations can reduce overreliance on AI systems during decision-making,” <cite>Proceedings of the ACM on Human-Computer Interaction</cite>, vol. 7, no. CSCW1, pp. 1–38, 2023, doi: <a href="https://doi.org/10.1145/3579605">10.1145/3579605</a>.</li>
+    <li id="ref-12">T. Gao, H. Yen, J. Yu, and D. Chen, “Enabling large language models to generate text with citations,” in <cite>Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing</cite>, 2023, pp. 6465–6488, doi: <a href="https://doi.org/10.18653/v1/2023.emnlp-main.398">10.18653/v1/2023.emnlp-main.398</a>.</li>
+    <li id="ref-13">S. Amershi et al., “Guidelines for human-AI interaction,” in <cite>Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems</cite>, 2019, pp. 1–13, doi: <a href="https://doi.org/10.1145/3290605.3300233">10.1145/3290605.3300233</a>.</li>
+    <li id="ref-14">Z. Buçinca, M. B. Malaya, and K. Z. Gajos, “To trust or to think: Cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making,” <cite>Proceedings of the ACM on Human-Computer Interaction</cite>, vol. 5, no. CSCW1, pp. 1–21, 2021, doi: <a href="https://doi.org/10.1145/3449287">10.1145/3449287</a>.</li>
+    <li id="ref-15">K. Jaidka and M. Cai, “Why we believe chatbots: Trust calibration as a design problem,” <cite>Frontiers in Psychology</cite>, vol. 17, Art. no. 1935527, 2026, doi: <a href="https://doi.org/10.3389/fpsyg.2026.1935527">10.3389/fpsyg.2026.1935527</a>.</li>
+  </ol>
+  <div class="source-materials">
+    <div class="card-number">PROJECT SOURCE MATERIALS</div>
+    <p><b>Main-study design and procedure:</b> Main Experiment Protocol: Tasks and Counterbalancing Design v2.</p>
+    <p><b>Measures, scoring and results:</b> eHall AI Campus Information Retrieval Evaluation — Statistical Analysis Report (Chinese–English).</p>
+    <p><b>Interview findings:</b> Interview Analysis Report: eHall AI Campus Information Retrieval Evaluation, ADS401 Group F (English and Chinese versions).</p>
+    <p><b>Pilot evidence boundary:</b> eHall AI Campus Information Lookup Pilot Study Data Analysis Report (document heading: Version 3), used only for protocol refinement in Section 3.1.</p>
+  </div>
 </div>
 </section>
 <section id="team">
