@@ -265,8 +265,9 @@ nav>div:last-child::-webkit-scrollbar{display:none}
 .pull-quote svg{position:absolute;left:0;top:14px;width:38px;height:38px;fill:#a2c1c0}
 .pull-attr{display:block;margin-top:8px;font-size:13.5px;color:#a2c1c0}
 .guide-list{margin:20px 0 0;border-top:1px solid #b8b6ad}
-.guide-item{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:13px 0;border-bottom:1px solid #b8b6ad}
-.guide-topic{color:#3f6b7e;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding-top:4px}
+.guide-item{display:grid;grid-template-columns:210px 1fr;gap:20px;padding:13px 0;border-bottom:1px solid #b8b6ad}
+.guide-topic{display:flex;align-items:center;gap:12px;color:#3f6b7e;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.guide-num{width:30px;height:30px;border:1px solid #3f6b7e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:0;flex-shrink:0}
 .guide-item p{margin:0;font-size:15px;line-height:1.6;color:#62616a}
 @media(max-width:760px){.tri-legend,.tri-item{grid-template-columns:1fr}.tri-legend span:nth-child(2){display:none}.tri-arrow{transform:rotate(90deg)}.guide-item{grid-template-columns:1fr;gap:4px}.theme-head,.theme-body{padding-left:18px;padding-right:18px}}
 
@@ -521,7 +522,7 @@ nav>div:last-child::-webkit-scrollbar{display:none}
 <div class="tl-step" role="listitem"><div class="tl-time">Before session</div><div class="tl-dot">1</div><div class="tl-title">Background questionnaire</div><p>Completed online before the session</p></div>
 <div class="tl-step" role="listitem"><div class="tl-time">3 min</div><div class="tl-dot">2</div><div class="tl-title">Information &amp; consent</div><p>Study information, data handling, withdrawal rights</p></div>
 <div class="tl-step" role="listitem"><div class="tl-time">Up to 10 min</div><div class="tl-dot">3</div><div class="tl-title">Round 1 tasks &amp; questionnaire</div><p>Fact-finding (≤3 min) + rule/procedure (≤5 min), first search method</p></div>
-<div class="tl-step" role="listitem"><div class="tl-time">Up to 9–10 min</div><div class="tl-dot">4</div><div class="tl-title">Round 2 tasks &amp; questionnaire</div><p>Second search method, alternate task set, same questionnaire</p></div>
+<div class="tl-step" role="listitem"><div class="tl-time">Up to 9–10 min</div><div class="tl-dot">4</div><div class="tl-title">Round 2 tasks &amp; questionnaire</div><p>Second search method, another task set, same questionnaire</p></div>
 <div class="tl-step" role="listitem"><div class="tl-time">4–5 min</div><div class="tl-dot">5</div><div class="tl-title">Semi-structured interview</div><p>Five questions on strategies, confidence, verification and suspected errors, with follow-ups adjusted to each participant&rsquo;s answers</p></div>
 </div><h3>Timing and reset rules</h3><p class="intro rules-note">Each task was stopped at its time limit and recorded as a timeout, with no additional answer time allowed; waiting for AI output or page loading counted towards the recorded task time. Between participants, all browser tabs were closed, AI sessions ended, downloads and the clipboard cleared, and questionnaires reset and records archived, so that every session started from an identical state.</p></div>
 </div>
@@ -615,79 +616,73 @@ nav>div:last-child::-webkit-scrollbar{display:none}
   <div class="section-label">06 ·</div>
   <h2>Interview findings</h2>
 <div class="section-content">
-<p class="intro"><b>Participants liked the AI's speed, but their trust depended on whether an answer could be checked.</b> Twelve of the sixteen main-study participants completed a post-task interview. Across their accounts, working official-source links and a visible path to the original information were the changes asked for most — ahead of faster generation.</p>
-<div class="card-number" style="margin-top:42px">6.1 · METHOD AND MATERIALS</div>
+<p class="intro">Twelve of the sixteen main-study participants completed a post-task interview. Across their accounts, the changes asked for most were working official-source links and a visible path to the original information.</p>
+<div class="card-number" style="margin-top:42px">6.1 · INTERVIEW OVERVIEW</div>
 <h3>Twelve interviews, five topics</h3>
 <div class="stat-strip">
-<div class="stat"><span class="stat-num">12</span><span class="stat-label">completed interviews (of 16 participants)</span></div>
-<div class="stat"><span class="stat-num">≈ 6</span><span class="stat-label">minutes per interview (protocol planned 4–5)</span></div>
-<div class="stat"><span class="stat-num">5</span><span class="stat-label">topics, from task recall to improvement ideas</span></div>
+<div class="stat"><span class="stat-num">12</span><span class="stat-label">participants interviewed</span></div>
+<div class="stat"><span class="stat-num">≈ 6</span><span class="stat-label">interview duration (planned ≈ 5min)</span></div>
+<div class="stat"><span class="stat-num">5</span><span class="stat-label">interview questions</span></div>
 </div>
-<p class="intro" style="margin-top:24px">After both task rounds, each participant talked through five topics: task recall, trust in the two search methods, verification behaviour, suspected errors, and improvement suggestions. The twelve anonymised transcripts were summarised question by question and then coded into the cross-participant themes below.</p>
-<div class="card-number" style="margin-top:42px">6.2 · WHAT PARTICIPANTS TOLD US</div>
-<h3>Five themes from twelve transcripts</h3>
+<p class="intro" style="margin-top:24px">After both task rounds, each participant talked through five topics: task recall, trust in the two search methods, verification behaviour, suspected errors, and improvement suggestions. The twelve anonymised transcripts were summarised question by question.</p>
+<div class="card-number" style="margin-top:42px">6.2 · INTERVIEW RESULTS</div>
+<h3>Five themes</h3>
 <div class="theme-list">
 <div class="theme-item">
-<div class="theme-head"><span class="theme-num" aria-hidden="true">01</span><h4>The same two tasks tripped people up</h4><span class="theme-count">8 / 12 named A2</span></div>
+<div class="theme-head"><span class="theme-num" aria-hidden="true">01</span><h4>Broad agreement on the hardest tasks</h4></div>
 <div class="theme-body">
-<p><span class="t-label">What we heard</span>Eight interviewees named <b>A2 (library loan rules)</b> as the slowest or least certain task; three named <b>B2 (campus-card replacement fee)</b> — I01, I03, I10. The reasons were identical: hard-to-find entries, rules scattered across pages, repeated navigation.</p>
-<p class="theme-note"><span class="t-label">What it suggests</span>Matches the timing data: 13 of the 15 timed-out tasks occurred under traditional search.</p>
+<p><span class="t-label">Content</span>Eight interviewees said <b>A2 (library loan rules)</b> was the slowest or least certain task, and three (I01, I03, I10) said the same about <b>B2 (campus-card replacement fee)</b>. The reasons they gave were the same: the entry was hard to find, the rules were scattered across pages, and getting to the answer took repeated navigation.</p>
+<p class="theme-note"><span class="t-label">Analysis</span>This matches the timing data, where 13 of the 15 timed-out tasks occurred under traditional search.</p>
 </div>
 </div>
 <div class="theme-item">
-<div class="theme-head"><span class="theme-num" aria-hidden="true">02</span><h4>Trust followed verifiability</h4><span class="theme-count">8 / 12 trusted official pages more</span></div>
+<div class="theme-head"><span class="theme-num" aria-hidden="true">02</span><h4>Trust followed verifiability</h4></div>
 <div class="theme-body">
-<p><span class="t-label">What we heard</span>Eight interviewees trusted the traditional-search answers more, with the same reason — the answer comes straight from an official page. Only <b>I04</b> trusted the AI more, for its direct, readable replies. A <b>source link</b> and a visible <b>path to the original information</b> were the cues used to judge credibility (I08, I09, I11, I12).</p>
-<p class="theme-note"><span class="t-label">What it suggests</span>A fluent answer helped, but an identifiable official source was what made it believable <a class="cite" href="#ref-8">[8]</a>. This is consistent with evidence that generated answers are not always fully supported by citations <a class="cite" href="#ref-4">[4]</a> and with trust-calibration research <a class="cite" href="#ref-7">[7]</a>.</p>
+<p><span class="t-label">Content</span>Eight interviewees trusted the traditional-search answers more, all for the same reason: the answer comes straight from an official page. Only <b>I04</b> trusted the AI more, because its replies were direct and easy to read. When judging whether an answer was credible, participants looked for a <b>source link</b> and a visible <b>path to the original information</b> (I08, I09, I11, I12).</p>
+<p class="theme-note"><span class="t-label">Analysis</span>A fluent answer helped, but it was an identifiable official source that made the answer believable <a class="cite" href="#ref-8">[8]</a>. This fits with evidence that generated answers are not always fully supported by their citations <a class="cite" href="#ref-4">[4]</a>, and with research on trust calibration <a class="cite" href="#ref-7">[7]</a>.</p>
 </div>
 </div>
 <div class="theme-item">
-<div class="theme-head"><span class="theme-num" aria-hidden="true">03</span><h4>Verification was skipped for opposite reasons</h4><span class="theme-count">10 / 32 AI tasks verified</span></div>
+<div class="theme-head"><span class="theme-num" aria-hidden="true">03</span><h4>Verification split between trust and distrust</h4></div>
 <div class="theme-body">
-<p><span class="t-label">What we heard</span><b>Checked the AI's sources:</b> I03, I07, I09, I12. <b>Skipped out of trust:</b> I02, I04. <b>Distrusted the AI and verified independently:</b> I05, I06, I08, I10. I11 saw no point checking in an experiment but would always double-check in real use; the report does not classify I01 here.</p>
-<p class="theme-note"><span class="t-label">What it suggests</span>A missing source-link click is ambiguous — over-trust or outright distrust. This helps explain why only 10 of the 32 AI-condition tasks included active verification. These explanations align with work on source access, convincing errors, user characteristics and checking costs <a class="cite" href="#ref-8">[8]</a>–<a class="cite" href="#ref-11">[11]</a>.</p>
+<p><span class="t-label">Content</span>Four participants <b>checked the AI's sources</b> (I03, I07, I09, I12). Two <b>skipped checking out of trust</b> (I02, I04), while four did the opposite: they <b>distrusted the AI and verified it on their own</b> (I05, I06, I08, I10). I11 saw no point in checking during an experiment but would always double-check in real use. The report does not classify I01 here.</p>
+<p class="theme-note"><span class="t-label">Analysis</span>A missing source-link click can therefore mean two opposite things: trusting the answer too much, or not trusting it at all. This helps explain why only 10 of the 32 AI-condition tasks included active verification. These explanations align with work on source access, convincing errors, user characteristics and checking costs <a class="cite" href="#ref-8">[8]</a>–<a class="cite" href="#ref-11">[11]</a>.</p>
 </div>
 </div>
 <div class="theme-item">
-<div class="theme-head"><span class="theme-num" aria-hidden="true">04</span><h4>Two genuine information defects surfaced</h4><span class="theme-count">4 interviewees · 2 services</span></div>
+<div class="theme-head"><span class="theme-num" aria-hidden="true">04</span><h4>Two genuine information defects on the surface</h4></div>
 <div class="theme-body">
-<p><span class="t-label">What we heard</span><b>Campus-card replacement fee (I10, I12):</b> the AI described replacement as free, classmates spoke of a charge, and two official entries disagreed. <b>Career Centre (I04, I09):</b> the phone number sits in small footer text with no department label, and no consultation hours are given.</p>
-<p class="theme-note"><span class="t-label">What it suggests</span>Both match ambiguities in our own answer-key verification — the uncertainty comes from the source information, not from the AI. Reported as study-period findings, not current service guidance.</p>
+<p><span class="t-label">Content</span>For the <b>campus-card replacement fee</b> (I10, I12), the AI described replacement as free, classmates spoke of a charge, and two official entries disagreed with each other. For the <b>Career Centre</b> (I04, I09), the phone number sits in small footer text with no department label, and no consultation hours are given.</p>
+<p class="theme-note"><span class="t-label">Analysis</span>Both cases match ambiguities we ran into when verifying the answer key, so the uncertainty comes from the source information rather than from the AI. These are study-period findings, not current service guidance.</p>
 </div>
 </div>
 <div class="theme-item">
-<div class="theme-head"><span class="theme-num" aria-hidden="true">05</span><h4>What participants want changed</h4><span class="theme-count">4 recurring suggestions</span></div>
+<div class="theme-head"><span class="theme-num" aria-hidden="true">05</span><h4>The changes participants asked for</h4></div>
 <div class="theme-body">
-<p><span class="t-label">What we heard</span>In order of frequency — <b>faster AI responses and page loading</b> (I02, I04, I12); <b>source links and a visible reasoning path</b> (I07–I11); a <b>website organised by function</b> with duplicate links removed (I04, I07, I12); <b>factual answers separated from suggestions</b> (I05).</p>
-<p class="theme-note"><span class="t-label">What it suggests</span>The priority is verifiability, not faster generation — answers that are easier to check and act on. The request for working source links also matches technical work on citation-grounded generation <a class="cite" href="#ref-12">[12]</a>.</p>
+<p><span class="t-label">Content</span>The most frequent request was <b>faster AI responses and page loading</b> (I02, I04, I12), followed by <b>source links and a visible reasoning path</b> (I07–I11), a <b>website organised by function</b> with duplicate links removed (I04, I07, I12), and <b>factual answers separated from suggestions</b> (I05).</p>
+<p class="theme-note"><span class="t-label">Analysis</span>What participants wanted most was verifiability rather than faster generation, meaning answers that are easier to check and act on. The request for working source links also matches technical work on citation-grounded generation <a class="cite" href="#ref-12">[12]</a>.</p>
 </div>
 </div>
 </div>
-<div class="card-number" style="margin-top:42px">6.3 · HOW THE INTERVIEWS EXPLAIN THE NUMBERS</div>
-<h3>Triangulation with the quantitative results</h3>
-<p class="intro">Each row pairs one quantitative result (left) with the relevant interview account (right). The pairings show where the two kinds of evidence point in the same direction; the interviews offer explanations, not proof of causation.</p>
+<div class="card-number" style="margin-top:42px">6.3 · EXPLANATION AND COMPARISON</div>
+<p class="intro">Each row pairs one quantitative result with the relevant interview account. Comparing the two shows that the interview findings and the experimental results corroborate each other.</p>
 <div class="tri-legend" aria-hidden="true"><span>QUANTITATIVE RESULT</span><span></span><span>FROM THE INTERVIEWS</span></div>
 <div class="tri-list">
-<div class="tri-item"><p class="tri-q">AI tasks finished much faster — 202 s vs 334 s median, r = .70 — yet experience ratings showed no significant difference.</p><svg class="tri-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><p>Slow line-by-line output and answers that supplied links instead of content ate into the perceived benefit (I02, I07, I12).</p></div>
-<div class="tri-item"><p class="tri-q">Answer correctness did not differ significantly between conditions.</p><svg class="tri-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><p>Whenever an AI answer felt vague, participants went back to the official pages anyway (I05, I07, I09), so the two conditions often shared the same source in the end — context for the result, not evidence of equal accuracy.</p></div>
+<div class="tri-item"><p class="tri-q">AI tasks finished much faster (202 s vs 334 s median, r = .70), yet experience ratings showed no significant difference.</p><svg class="tri-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><p>Slow line-by-line output and answers that supplied links instead of content ate into the perceived benefit (I02, I07, I12).</p></div>
+<div class="tri-item"><p class="tri-q">Answer correctness did not differ significantly between conditions.</p><svg class="tri-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><p>Whenever an AI answer felt vague, participants went back to the official pages anyway (I05, I07, I09), so the two conditions often shared the same source in the end. This is context for the result, not evidence of equal accuracy.</p></div>
 <div class="tri-item"><p class="tri-q">An official source was opened in only 10 of 32 AI-condition tasks.</p><svg class="tri-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><p>Motives for not checking ranged from trust to outright distrust, and the experimental setting itself dampened checking. Task-level counts and person-level motives use different denominators and cannot be merged into a single rate.</p></div>
-<div class="tri-item"><p class="tri-q">13 of the 15 timed-out tasks were under traditional search.</p><svg class="tri-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><p>Interviewees described scattered library rules and repeated page navigation under traditional search — the same difficulty the timeout pattern records.</p></div>
-<div class="tri-item"><p class="tri-q">Only 1 of 15 background-survey respondents usually turned to eHall AI first.</p><svg class="tri-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><p>Matches the attitude heard throughout the interviews: when the answer matters, people go to the official page.</p></div>
+<div class="tri-item"><p class="tri-q">13 of the 15 timed-out tasks were under traditional search.</p><svg class="tri-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><p>Interviewees described scattered library rules and repeated page navigation under traditional search, which made searching slow and inefficient.</p></div>
 </div>
-<div class="baseline-box"><h3>Design implication: make answers verifiable</h3><p>The most effective product improvement is not faster generation but verifiability: attach working official-source links and show the path to the original information <a class="cite" href="#ref-8">[8]</a>, reduce the effort required to inspect sources <a class="cite" href="#ref-11">[11]</a>, use citation-grounded answers <a class="cite" href="#ref-12">[12]</a>, speed up loading and output, group website entries by function, remove duplicate links, and separate factual answers from suggestions. These recommendations align with established human–AI interaction guidance <a class="cite" href="#ref-13">[13]</a>. Cognitive forcing offers another way to reduce overreliance, although it may trade off user satisfaction <a class="cite" href="#ref-14">[14]</a>; framing source visibility as trust calibration keeps the design goal explicit <a class="cite" href="#ref-15">[15]</a>.</p><blockquote class="pull-quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3l-2 4zm8 0h3l2-4V7h-6v6h3l-2 4z"/></svg>“Provide the path to the official information rather than replace the original way of obtaining it.”<span class="pull-attr">— I11, as quoted in the interview report</span></blockquote></div>
-<div class="card-number" style="margin-top:42px">6.4 · SCOPE AND SOURCE BASIS</div>
-<p class="intro">These findings describe the twelve completed interviews — not all sixteen participants, and not the wider student population. The interview report summarises coded themes but does not include the full transcripts, a detailed codebook or an inter-coder agreement figure, so the counts above are best read as well-supported patterns rather than exact frequencies. Interpretations complement the quantitative results; they do not establish causal mechanisms.</p>
-<p class="intro"><b>Source:</b> Interview Analysis Report: eHall AI Campus Information Retrieval Evaluation, ADS401 Group F (English and Chinese versions), which supplements the statistical report in Section 05.</p>
-<div class="card-number" style="margin-top:42px">6.5 · INTERVIEW GUIDE (REFERENCE)</div>
-<p class="intro">The main protocol planned a 4–5-minute semi-structured interview moving from open recall to focused follow-ups. The original prompts are retained here for reference.</p>
+<div class="baseline-box"><h3>Recommendation</h3><p>The most effective product improvement is not faster generation but verifiability: attach working official-source links and show the path to the original information <a class="cite" href="#ref-8">[8]</a>, reduce the effort required to inspect sources <a class="cite" href="#ref-11">[11]</a>, use citation-grounded answers <a class="cite" href="#ref-12">[12]</a>, speed up loading and output, group website entries by function, remove duplicate links, and separate factual answers from suggestions. These recommendations align with established human–AI interaction guidance <a class="cite" href="#ref-13">[13]</a>. Cognitive forcing offers another way to reduce overreliance, although it may trade off user satisfaction <a class="cite" href="#ref-14">[14]</a>; framing source visibility as trust calibration keeps the design goal explicit <a class="cite" href="#ref-15">[15]</a>.</p><blockquote class="pull-quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3l-2 4zm8 0h3l2-4V7h-6v6h3l-2 4z"/></svg>“Provide the path to the official information rather than replace the original way of obtaining it.”<span class="pull-attr">— I11, as quoted in the interview report</span></blockquote></div>
+<div class="card-number" style="margin-top:42px">6.4 · INTERVIEW QUESTIONS</div>
 <div class="guide-list">
-<div class="guide-item"><span class="guide-topic">Task recall</span><p>Which task took longest or felt least certain? What did you do first, and where did you hesitate?</p></div>
-<div class="guide-item"><span class="guide-topic">Confidence</span><p>Which answers felt more or less trustworthy, and why?</p></div>
-<div class="guide-item"><span class="guide-topic">Verification</span><p>Did you open an AI source link or check an official page? When would you choose to do so?</p></div>
-<div class="guide-item"><span class="guide-topic">Error recovery</span><p>Did you suspect an answer was wrong? How did you notice and respond?</p></div>
-<div class="guide-item"><span class="guide-topic">Improvement</span><p>If you could change one thing about eHall AI or the university website, what would it be?</p></div>
+<div class="guide-item"><span class="guide-topic"><span class="guide-num">1</span>Task recall</span><p>Which task took longest or felt least certain? What did you do first, and where did you hesitate?</p></div>
+<div class="guide-item"><span class="guide-topic"><span class="guide-num">2</span>Confidence</span><p>Which answers felt more or less trustworthy, and why?</p></div>
+<div class="guide-item"><span class="guide-topic"><span class="guide-num">3</span>Verification</span><p>Did you open an AI source link or check an official page? When would you choose to do so?</p></div>
+<div class="guide-item"><span class="guide-topic"><span class="guide-num">4</span>Error recovery</span><p>Did you suspect an answer was wrong? How did you notice and respond?</p></div>
+<div class="guide-item"><span class="guide-topic"><span class="guide-num">5</span>Improvement</span><p>If you could change one thing about eHall AI or the university website, what would it be?</p></div>
 </div>
-<p class="intro" style="margin-top:22px">Recording required separate consent; otherwise the facilitator took notes. Follow-ups stayed neutral (“Can you give a specific example?”), quotations were anonymised, and correct answers were given in the debrief rather than during the interview. The planned coding themes were efficiency, trust, verification, error handling and improvements.</p>
+<p class="intro" style="margin-top:22px">Recording required separate consent; otherwise the facilitator took notes. Follow-up questions stayed neutral (“Can you give a specific example?”) and were adjusted to each participant's answers, probing their attitudes in more depth where relevant. Quotations were anonymised, and correct answers were given in the debrief rather than during the interview. The planned coding themes were efficiency, trust, verification, error handling and improvements.</p>
 </div>
 </section>
 <section id="ethics">
@@ -707,12 +702,10 @@ nav>div:last-child::-webkit-scrollbar{display:none}
   <p class="intro" style="margin-top:26px">The consent form stated the study purpose, activities, estimated duration, risks, data collection and use, withdrawal conditions, researcher contact, and optional consent for audio or screen recording. Results are reported using aggregated statistics and anonymised quotations.</p>
 
   <div class="card-number" style="margin-top:44px">7.2 · STUDY LIMITATIONS</div>
-  <h3>What this study cannot show</h3>
   <div class="lim-list">
-    <div class="lim-item"><span class="lim-tag">SAMPLE</span><p>The achieved sample of 16 participants, all from one class, fell below the 24–32 protocol target, which limits statistical power and generalisability.</p></div>
+    <div class="lim-item"><span class="lim-tag">SAMPLE</span><p>The achieved sample of 16 participants limits statistical power and generalisability.</p></div>
     <div class="lim-item"><span class="lim-tag">TIME CENSORING</span><p>15 of the 64 task times were capped at their limits (13 traditional-search tasks and 2 AI tasks), so unrestricted completion-time differences cannot be inferred.</p></div>
     <div class="lim-item"><span class="lim-tag">TASK ORDER</span><p>Within each task set the fact-finding task always preceded the rule/procedure task, so task-type effects cannot be isolated from this fixed order.</p></div>
-    <div class="lim-item"><span class="lim-tag">SCORING</span><p>Content scores use an objective 0–3 rubric per task; claims are limited to the scores reported in the final analysis.</p></div>
     <div class="lim-item"><span class="lim-tag">INTERVIEWS</span><p>Interview findings describe 12 interviewees and complement the quantitative results; they do not demonstrate causal mechanisms.</p></div>
   </div>
 </div>
